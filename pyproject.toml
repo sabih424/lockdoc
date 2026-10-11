@@ -44,6 +44,11 @@ dev = [
 requires = ["hatchling==1.32.4"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.sdist]
+# The built sidecar is git-ignored; ship it in the sdist so wheels built from it include it.
+artifacts = ["ts-sidecar/dist/**"]
+exclude = ["/tests/fixtures", "/eval/results", "/.github"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/lockdoc"]
 
