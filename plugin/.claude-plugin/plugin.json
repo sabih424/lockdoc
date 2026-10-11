@@ -1,0 +1,17 @@
+{
+  "name": "lockdoc",
+  "displayName": "lockdoc",
+  "version": "0.1.0",
+  "description": "Exact API of the package versions installed in your project (from the lockfile and environment), offline, including private packages. Warns when edited code uses an API that doesn't exist or is deprecated in the installed version.",
+  "author": { "name": "Sabih Khalid", "url": "https://github.com/sabih424" },
+  "homepage": "https://github.com/sabih424/lockdoc",
+  "repository": "https://github.com/sabih424/lockdoc",
+  "license": "MIT",
+  "keywords": ["mcp", "api", "lockfile", "python", "typescript", "deprecations"],
+  "mcpServers": {
+    "lockdoc": {
+      "command": "uvx",
+      "args": ["lockdoc", "serve"]
+    }
+  }
+}

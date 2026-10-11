@@ -1,0 +1,11 @@
+{
+  "name": "lockdoc",
+  "owner": { "name": "Sabih Khalid", "url": "https://github.com/sabih424" },
+  "plugins": [
+    {
+      "name": "lockdoc",
+      "source": "./plugin",
+      "description": "Lockfile-exact API lookups for Python and TypeScript packages, offline, as an MCP server plus a skill and an optional edit-check hook."
+    }
+  ]
+}

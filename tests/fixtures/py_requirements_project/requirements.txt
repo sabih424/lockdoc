@@ -1,0 +1,4 @@
+# Pinned, but the environment below deliberately has attrs 25.4.0 installed:
+# lockdoc must report the mismatch and answer for the installed version.
+attrs==25.3.0
+-r requirements-dev.txt

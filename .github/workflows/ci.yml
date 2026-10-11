@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Python env
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -e . pytest==9.1.1 ruff==0.16.10 mypy==2.4.0 types-PyYAML==6.0.12.20260906
+      - name: Sidecar
+        run: |
+          npm ci --prefix ts-sidecar
+          npm run --prefix ts-sidecar typecheck
+          npm run --prefix ts-sidecar build
+      - name: Fixture environments (from committed lockfiles)
+        run: .venv/bin/python tests/fixtures/build.py
+      - run: .venv/bin/ruff check src tests eval
+      - run: .venv/bin/ruff format --check src tests eval
+      - run: .venv/bin/mypy
+      - run: .venv/bin/python -m pytest -q

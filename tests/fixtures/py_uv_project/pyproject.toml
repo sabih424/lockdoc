@@ -1,0 +1,15 @@
+[project]
+name = "py-uv-project"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.13.5",
+    "attrs==26.1.0",
+    "acme-internal",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+acme-internal = { path = "../private_pkg" }

@@ -1,0 +1,2 @@
+packaging==26.3  # comment after the pin
+pytest>=9  # a range, not a pin: ignored

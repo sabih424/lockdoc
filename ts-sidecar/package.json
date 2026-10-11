@@ -1,0 +1,22 @@
+{
+  "name": "lockdoc-ts-sidecar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Extracts the exported API of an installed npm package from its .d.ts files with the TypeScript compiler API. Talks JSON lines over stdio to lockdoc.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "ncc build src/index.ts -o dist -m && node scripts/copy-libs.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@vercel/ncc": "0.45.0"
+  }
+}

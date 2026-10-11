@@ -1,0 +1,9 @@
+{
+  "name": "node-npm-project",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "openai": "7.27.0",
+    "zod": "4.6.5"
+  }
+}
