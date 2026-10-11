@@ -2,11 +2,11 @@
 
 Raw facts only. Every number comes from `eval/results/`; anything not measured is TBD.
 
-## Coverage (2026-10-11, commit c54e0ac)
+## Coverage (2026-10-11, commit bd14baa)
 PyPI top-100 (hugovk top-pypi-packages, 30 days): full 87.0% | partial 13.0% | failed 0.0% | cold extract p50 0.084 s, p95 2.445 s
 npm top-50 (candidate list ranked by api.npmjs.org last-month downloads): full 100.0% | partial 0.0% | failed 0.0% | cold extract p50 0.182 s, p95 0.696 s
 
-## Latency (2026-10-11, commit c54e0ac, WSL2 Linux x86_64, Python 3.12.15)
+## Latency (2026-10-11, commit bd14baa, WSL2 Linux x86_64, Python 3.12.15)
 warm lookup p50 0.10 ms / p95 0.38 ms (n=400) | search p50 1.67 ms / p95 2.13 ms
 Warm = a fresh Workspace reading the SQLite cache; resolving the environment (one subprocess, once per server start) is excluded.
 Cold extraction on fixtures: pydantic 2.13.5 0.54 s, attrs 26.1.0 0.08 s, zod 4.6.5 1.73 s, openai (npm) 7.27.0 1.17 s
