@@ -1,0 +1,848 @@
+{
+  "registry": "pypi",
+  "source": "https://hugovk.github.io/top-pypi-packages/top-pypi-packages.min.json",
+  "list_last_update": "2026-10-01 12:40:51",
+  "top": 100,
+  "rows": [
+    {
+      "name": "boto3",
+      "version": "1.43.111",
+      "status": "full",
+      "symbols": 604,
+      "seconds": 0.124,
+      "errors": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "status": "full",
+      "symbols": 318,
+      "seconds": 0.12,
+      "errors": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "status": "full",
+      "symbols": 95,
+      "seconds": 0.038,
+      "errors": []
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "status": "full",
+      "symbols": 58,
+      "seconds": 0.058,
+      "errors": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "status": "full",
+      "symbols": 613,
+      "seconds": 0.158,
+      "errors": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.7.22",
+      "status": "full",
+      "symbols": 5,
+      "seconds": 0.007,
+      "errors": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "status": "full",
+      "symbols": 371,
+      "seconds": 0.086,
+      "errors": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "status": "full",
+      "symbols": 201,
+      "seconds": 0.079,
+      "errors": []
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "status": "full",
+      "symbols": 1377,
+      "seconds": 0.288,
+      "errors": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.0.0",
+      "status": "partial",
+      "symbols": 613,
+      "seconds": 0.326,
+      "errors": [
+        "setuptools: 1 public names come from compiled code without stubs, e.g. setuptools.command.editable_wheel.WheelFile -> setuptools._vendor.wheel.wheelfile.WheelFile"
+      ]
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "status": "full",
+      "symbols": 442,
+      "seconds": 0.109,
+      "errors": []
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "status": "full",
+      "symbols": 6959,
+      "seconds": 1.625,
+      "errors": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "status": "full",
+      "symbols": 761,
+      "seconds": 0.139,
+      "errors": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "status": "full",
+      "symbols": 147,
+      "seconds": 0.066,
+      "errors": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "status": "full",
+      "symbols": 74,
+      "seconds": 0.104,
+      "errors": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0",
+      "status": "full",
+      "symbols": 77,
+      "seconds": 0.023,
+      "errors": []
+    },
+    {
+      "name": "botocore",
+      "version": "1.43.111",
+      "status": "partial",
+      "symbols": 3202,
+      "seconds": 0.664,
+      "errors": [
+        "botocore: 1 public names come from compiled code without stubs, e.g. botocore.configprovider.DEFAULT_NEW_RETRIES -> botocore.customizations.retries.DEFAULT_NEW_RETRIES"
+      ]
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.1",
+      "status": "full",
+      "symbols": 1845,
+      "seconds": 0.563,
+      "errors": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.11",
+      "status": "full",
+      "symbols": 411,
+      "seconds": 0.092,
+      "errors": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.0",
+      "status": "full",
+      "symbols": 1782,
+      "seconds": 0.399,
+      "errors": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.1",
+      "status": "full",
+      "symbols": 907,
+      "seconds": 0.134,
+      "errors": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.15.1",
+      "status": "full",
+      "symbols": 679,
+      "seconds": 0.277,
+      "errors": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4",
+      "status": "partial",
+      "symbols": 2907,
+      "seconds": 2.445,
+      "errors": [
+        "numpy: 3 public names come from compiled code without stubs, e.g. numpy.lib.add_docstring -> numpy._core._multiarray_umath.add_docstring"
+      ]
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1",
+      "status": "full",
+      "symbols": 3,
+      "seconds": 0.01,
+      "errors": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "status": "full",
+      "symbols": 14,
+      "seconds": 0.009,
+      "errors": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "status": "full",
+      "symbols": 46,
+      "seconds": 0.016,
+      "errors": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "status": "full",
+      "symbols": 48,
+      "seconds": 0.025,
+      "errors": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "status": "full",
+      "symbols": 55,
+      "seconds": 0.018,
+      "errors": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "status": "full",
+      "symbols": 220,
+      "seconds": 0.072,
+      "errors": []
+    },
+    {
+      "name": "s3transfer",
+      "version": "0.19.2",
+      "status": "full",
+      "symbols": 722,
+      "seconds": 0.132,
+      "errors": []
+    },
+    {
+      "name": "aiobotocore",
+      "version": "3.9.2",
+      "status": "full",
+      "symbols": 524,
+      "seconds": 0.13,
+      "errors": []
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "status": "partial",
+      "symbols": 940,
+      "seconds": 1.115,
+      "errors": [
+        "google.protobuf: 1 public names come from compiled code without stubs, e.g. google.protobuf.internal.json_format_benchmark.json_enumval_custom_string_pb2 -> google.protobuf.json.json_enumval_custom_string_pb2"
+      ]
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "status": "full",
+      "symbols": 308,
+      "seconds": 0.098,
+      "errors": []
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "status": "full",
+      "symbols": 37,
+      "seconds": 0.013,
+      "errors": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "status": "full",
+      "symbols": 172,
+      "seconds": 0.075,
+      "errors": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "status": "full",
+      "symbols": 85,
+      "seconds": 0.025,
+      "errors": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "status": "full",
+      "symbols": 210,
+      "seconds": 0.054,
+      "errors": []
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.13.0",
+      "status": "full",
+      "symbols": 263,
+      "seconds": 0.058,
+      "errors": []
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "status": "full",
+      "symbols": 1235,
+      "seconds": 0.488,
+      "errors": []
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.6",
+      "status": "full",
+      "symbols": 6268,
+      "seconds": 6.794,
+      "errors": []
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "status": "full",
+      "symbols": 3066,
+      "seconds": 0.587,
+      "errors": []
+    },
+    {
+      "name": "jmespath",
+      "version": "1.1.0",
+      "status": "full",
+      "symbols": 135,
+      "seconds": 0.033,
+      "errors": []
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "status": "full",
+      "symbols": 92,
+      "seconds": 0.045,
+      "errors": []
+    },
+    {
+      "name": "filelock",
+      "version": "4.1.1",
+      "status": "full",
+      "symbols": 166,
+      "seconds": 0.084,
+      "errors": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.7.0",
+      "status": "full",
+      "symbols": 1748,
+      "seconds": 0.296,
+      "errors": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "status": "full",
+      "symbols": 943,
+      "seconds": 0.199,
+      "errors": []
+    },
+    {
+      "name": "multidict",
+      "version": "7.1.0",
+      "status": "partial",
+      "symbols": 12,
+      "seconds": 0.022,
+      "errors": [
+        "multidict: 6 public names come from compiled code without stubs, e.g. multidict.CIMultiDict -> multidict._multidict.CIMultiDict"
+      ]
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "status": "full",
+      "symbols": 138,
+      "seconds": 0.084,
+      "errors": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "status": "partial",
+      "symbols": 1,
+      "seconds": 0.006,
+      "errors": [
+        "rpds: compiled modules without stubs: rpds.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "status": "full",
+      "symbols": 63,
+      "seconds": 0.031,
+      "errors": []
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "status": "partial",
+      "symbols": 1544,
+      "seconds": 0.806,
+      "errors": [
+        "aiohttp: 4 public names come from compiled code without stubs, e.g. aiohttp.http_parser.RawRequestMessage -> aiohttp._http_parser.RawRequestMessage"
+      ]
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "status": "full",
+      "symbols": 1376,
+      "seconds": 0.427,
+      "errors": []
+    },
+    {
+      "name": "tomlkit",
+      "version": "0.15.1",
+      "status": "full",
+      "symbols": 277,
+      "seconds": 0.083,
+      "errors": []
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.2.0",
+      "status": "full",
+      "symbols": 456,
+      "seconds": 0.13,
+      "errors": []
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.4",
+      "status": "full",
+      "symbols": 4,
+      "seconds": 0.008,
+      "errors": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "status": "full",
+      "symbols": 90,
+      "seconds": 0.038,
+      "errors": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "status": "full",
+      "symbols": 2,
+      "seconds": 0.006,
+      "errors": []
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "status": "full",
+      "symbols": 18,
+      "seconds": 0.011,
+      "errors": []
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0",
+      "status": "full",
+      "symbols": 2443,
+      "seconds": 0.535,
+      "errors": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.1",
+      "status": "full",
+      "symbols": 340,
+      "seconds": 0.915,
+      "errors": []
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "status": "full",
+      "symbols": 6,
+      "seconds": 0.016,
+      "errors": []
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "status": "full",
+      "symbols": 265,
+      "seconds": 0.082,
+      "errors": []
+    },
+    {
+      "name": "pip",
+      "version": "26.2.1",
+      "status": "full",
+      "symbols": 2,
+      "seconds": 0.743,
+      "errors": []
+    },
+    {
+      "name": "googleapis-common-protos",
+      "version": "1.75.5",
+      "status": "full",
+      "symbols": 1743,
+      "seconds": 3.967,
+      "errors": []
+    },
+    {
+      "name": "pyasn1",
+      "version": "0.6.4",
+      "status": "full",
+      "symbols": 421,
+      "seconds": 0.123,
+      "errors": []
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "status": "full",
+      "symbols": 3,
+      "seconds": 0.005,
+      "errors": []
+    },
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "status": "full",
+      "symbols": 10,
+      "seconds": 0.01,
+      "errors": []
+    },
+    {
+      "name": "websockets",
+      "version": "17.2",
+      "status": "full",
+      "symbols": 892,
+      "seconds": 0.238,
+      "errors": []
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.5",
+      "status": "full",
+      "symbols": 6,
+      "seconds": 0.006,
+      "errors": []
+    },
+    {
+      "name": "wrapt",
+      "version": "2.5.0",
+      "status": "full",
+      "symbols": 73,
+      "seconds": 0.048,
+      "errors": []
+    },
+    {
+      "name": "pytz",
+      "version": "2026.5",
+      "status": "full",
+      "symbols": 68,
+      "seconds": 0.025,
+      "errors": []
+    },
+    {
+      "name": "sniffio",
+      "version": "1.3.1",
+      "status": "full",
+      "symbols": 5,
+      "seconds": 0.007,
+      "errors": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.5",
+      "status": "full",
+      "symbols": 23,
+      "seconds": 0.009,
+      "errors": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.143.0",
+      "status": "full",
+      "symbols": 1282,
+      "seconds": 0.328,
+      "errors": []
+    },
+    {
+      "name": "google-auth",
+      "version": "2.61.0",
+      "status": "full",
+      "symbols": 663,
+      "seconds": 1.365,
+      "errors": []
+    },
+    {
+      "name": "zipp",
+      "version": "4.1.1",
+      "status": "full",
+      "symbols": 46,
+      "seconds": 0.023,
+      "errors": []
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "status": "partial",
+      "symbols": 2,
+      "seconds": 0.038,
+      "errors": [
+        "greenlet: 6 public names come from compiled code without stubs, e.g. greenlet.GreenletExit -> greenlet._greenlet.GreenletExit"
+      ]
+    },
+    {
+      "name": "importlib-metadata",
+      "version": "9.0.1",
+      "status": "full",
+      "symbols": 52,
+      "seconds": 0.023,
+      "errors": []
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.15.0",
+      "status": "full",
+      "symbols": 204,
+      "seconds": 0.078,
+      "errors": []
+    },
+    {
+      "name": "wheel",
+      "version": "0.48.0",
+      "status": "full",
+      "symbols": 65,
+      "seconds": 0.034,
+      "errors": []
+    },
+    {
+      "name": "tenacity",
+      "version": "9.2.1",
+      "status": "full",
+      "symbols": 208,
+      "seconds": 0.046,
+      "errors": []
+    },
+    {
+      "name": "trove-classifiers",
+      "version": "2026.9.21.13",
+      "status": "full",
+      "symbols": 5,
+      "seconds": 0.007,
+      "errors": []
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "status": "partial",
+      "symbols": 174,
+      "seconds": 0.037,
+      "errors": [
+        "multipart: 4 public names come from compiled code without stubs, e.g. multipart.python_multipart/* -> python_multipart"
+      ]
+    },
+    {
+      "name": "pyasn1-modules",
+      "version": "0.4.2",
+      "status": "full",
+      "symbols": 5783,
+      "seconds": 0.751,
+      "errors": []
+    },
+    {
+      "name": "grpcio-status",
+      "version": "1.84.0",
+      "status": "full",
+      "symbols": 4,
+      "seconds": 0.009,
+      "errors": []
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.0",
+      "status": "partial",
+      "symbols": 4004,
+      "seconds": 1.232,
+      "errors": [
+        "pyarrow: 592 public names come from compiled code without stubs, e.g. pyarrow.BuildInfo -> pyarrow.lib.BuildInfo",
+        "pyarrow: compiled modules without stubs: lib.cpython-312-x86_64-linux-gnu.so, libarrow_python.so, libarrow_python_flight.so, libarrow_python_parquet_encryption.so"
+      ]
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.1.4",
+      "status": "full",
+      "symbols": 37911,
+      "seconds": 8.426,
+      "errors": []
+    },
+    {
+      "name": "hatchling",
+      "version": "1.32.4",
+      "status": "full",
+      "symbols": 1367,
+      "seconds": 0.282,
+      "errors": []
+    },
+    {
+      "name": "grpcio",
+      "version": "1.84.0",
+      "status": "full",
+      "symbols": 493,
+      "seconds": 0.166,
+      "errors": []
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "status": "full",
+      "symbols": 1406,
+      "seconds": 0.265,
+      "errors": []
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.3",
+      "status": "partial",
+      "symbols": 298,
+      "seconds": 0.087,
+      "errors": [
+        "lxml: 5 public names come from compiled code without stubs, e.g. lxml.sax.ElementTree -> lxml.etree.ElementTree",
+        "lxml: compiled modules without stubs: etree.cpython-312-x86_64-linux-gnu.so, objectify.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "jiter",
+      "version": "0.17.0",
+      "status": "partial",
+      "symbols": 1,
+      "seconds": 0.005,
+      "errors": [
+        "jiter: compiled modules without stubs: jiter.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "regex",
+      "version": "2026.9.29",
+      "status": "full",
+      "symbols": 99,
+      "seconds": 0.865,
+      "errors": []
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "status": "full",
+      "symbols": 34,
+      "seconds": 0.019,
+      "errors": []
+    },
+    {
+      "name": "s3fs",
+      "version": "2026.9.0",
+      "status": "full",
+      "symbols": 299,
+      "seconds": 0.056,
+      "errors": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.0",
+      "status": "full",
+      "symbols": 2,
+      "seconds": 0.007,
+      "errors": []
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "status": "partial",
+      "symbols": 988,
+      "seconds": 4.908,
+      "errors": [
+        "scipy: 25 public names come from compiled code without stubs, e.g. scipy.sparse.csgraph.shortest_path -> scipy.sparse.csgraph._shortest_path.shortest_path",
+        "scipy: compiled modules without stubs: fftpack/convolve.cpython-312-x86_64-linux-gnu.so, linalg/cython_blas.cpython-312-x86_64-linux-gnu.so, linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "soupsieve",
+      "version": "3.0.1",
+      "status": "full",
+      "symbols": 197,
+      "seconds": 0.059,
+      "errors": []
+    },
+    {
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "status": "full",
+      "symbols": 428,
+      "seconds": 0.107,
+      "errors": []
+    },
+    {
+      "name": "openai",
+      "version": "3.29.0",
+      "status": "full",
+      "symbols": 32633,
+      "seconds": 6.029,
+      "errors": []
+    }
+  ],
+  "date": "2026-10-11",
+  "commit": "c54e0ac",
+  "summary": {
+    "extracted": 100,
+    "not_installable": 0,
+    "full_pct": 87.0,
+    "partial_pct": 13.0,
+    "failed_pct": 0.0,
+    "cold_extract_p50_s": 0.084,
+    "cold_extract_p95_s": 2.445
+  }
+}

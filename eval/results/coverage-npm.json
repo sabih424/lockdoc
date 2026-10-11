@@ -1,0 +1,524 @@
+{
+  "registry": "npm",
+  "candidates": 115,
+  "ranked_by": "api.npmjs.org last-month downloads",
+  "top": 50,
+  "rows": [
+    {
+      "name": "semver",
+      "version": "7.8.5",
+      "downloads": 3923336779,
+      "status": "full",
+      "symbols": 123,
+      "seconds": 0.326,
+      "types_from": "@types/semver",
+      "errors": []
+    },
+    {
+      "name": "minimatch",
+      "version": "10.2.6",
+      "downloads": 3238959194,
+      "status": "full",
+      "symbols": 141,
+      "seconds": 0.168,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "downloads": 3112116877,
+      "status": "full",
+      "symbols": 24,
+      "seconds": 0.125,
+      "types_from": "@types/debug",
+      "errors": []
+    },
+    {
+      "name": "commander",
+      "version": "15.0.0",
+      "downloads": 2349690969,
+      "status": "full",
+      "symbols": 280,
+      "seconds": 0.151,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "chalk",
+      "version": "6.0.1",
+      "downloads": 2310356178,
+      "status": "full",
+      "symbols": 325,
+      "seconds": 0.164,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "glob",
+      "version": "13.0.6",
+      "downloads": 1795239961,
+      "status": "full",
+      "symbols": 138,
+      "seconds": 0.147,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "ajv",
+      "version": "8.20.0",
+      "downloads": 1748714970,
+      "status": "full",
+      "symbols": 323,
+      "seconds": 0.192,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "zod",
+      "version": "4.6.6",
+      "downloads": 1404814066,
+      "status": "full",
+      "symbols": 14158,
+      "seconds": 1.742,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "js-yaml",
+      "version": "5.4.3",
+      "downloads": 1361450304,
+      "status": "full",
+      "symbols": 729,
+      "seconds": 0.154,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.29",
+      "downloads": 1341967039,
+      "status": "full",
+      "symbols": 702,
+      "seconds": 0.178,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "uuid",
+      "version": "14.0.3",
+      "downloads": 1335745626,
+      "status": "full",
+      "symbols": 20,
+      "seconds": 0.108,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "typescript",
+      "version": "7.0.2",
+      "downloads": 1329224945,
+      "status": "full",
+      "symbols": 8141,
+      "seconds": 0.493,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "downloads": 1305576320,
+      "status": "full",
+      "symbols": 362,
+      "seconds": 0.121,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "ws",
+      "version": "8.22.0",
+      "downloads": 1254631277,
+      "status": "full",
+      "symbols": 209,
+      "seconds": 0.369,
+      "types_from": "@types/ws",
+      "errors": []
+    },
+    {
+      "name": "yargs",
+      "version": "18.2.0",
+      "downloads": 1197127625,
+      "status": "full",
+      "symbols": 1,
+      "seconds": 0.092,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "nanoid",
+      "version": "6.0.2",
+      "downloads": 1173452820,
+      "status": "full",
+      "symbols": 7,
+      "seconds": 0.095,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "fs-extra",
+      "version": "11.4.1",
+      "downloads": 1011041709,
+      "status": "full",
+      "symbols": 1042,
+      "seconds": 0.4,
+      "types_from": "@types/fs-extra",
+      "errors": []
+    },
+    {
+      "name": "yaml",
+      "version": "2.9.1",
+      "downloads": 933169455,
+      "status": "full",
+      "symbols": 469,
+      "seconds": 0.181,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "chokidar",
+      "version": "5.0.0",
+      "downloads": 929678581,
+      "status": "full",
+      "symbols": 75,
+      "seconds": 0.1,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "node-fetch",
+      "version": "3.3.2",
+      "downloads": 913156904,
+      "status": "full",
+      "symbols": 115,
+      "seconds": 0.234,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "undici",
+      "version": "8.11.2",
+      "downloads": 889643020,
+      "status": "full",
+      "symbols": 1414,
+      "seconds": 0.409,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "qs",
+      "version": "6.16.0",
+      "downloads": 850554110,
+      "status": "full",
+      "symbols": 49,
+      "seconds": 0.096,
+      "types_from": "@types/qs",
+      "errors": []
+    },
+    {
+      "name": "vite",
+      "version": "8.3.4",
+      "downloads": 844053932,
+      "status": "full",
+      "symbols": 4278,
+      "seconds": 0.696,
+      "types_from": null,
+      "errors": [
+        "./client: client.d.ts is not a module (global declarations only)"
+      ]
+    },
+    {
+      "name": "@babel/core",
+      "version": "8.0.7",
+      "downloads": 838764708,
+      "status": "full",
+      "symbols": 4749,
+      "seconds": 2.12,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "dotenv",
+      "version": "18.0.7",
+      "downloads": 833658107,
+      "status": "full",
+      "symbols": 24,
+      "seconds": 0.199,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "react",
+      "version": "19.3.0",
+      "downloads": 822294129,
+      "status": "full",
+      "symbols": 8353,
+      "seconds": 0.421,
+      "types_from": "@types/react",
+      "errors": []
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.0",
+      "downloads": 775066490,
+      "status": "full",
+      "symbols": 231,
+      "seconds": 0.155,
+      "types_from": "@types/react-dom",
+      "errors": []
+    },
+    {
+      "name": "lodash",
+      "version": "4.18.1",
+      "downloads": 760216988,
+      "status": "full",
+      "symbols": 1896,
+      "seconds": 0.314,
+      "types_from": "@types/lodash",
+      "errors": []
+    },
+    {
+      "name": "rimraf",
+      "version": "6.1.3",
+      "downloads": 736950368,
+      "status": "full",
+      "symbols": 36,
+      "seconds": 0.103,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "eslint",
+      "version": "10.12.0",
+      "downloads": 728555198,
+      "status": "full",
+      "symbols": 598,
+      "seconds": 0.182,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "fast-glob",
+      "version": "3.3.3",
+      "downloads": 700958816,
+      "status": "full",
+      "symbols": 21,
+      "seconds": 0.206,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "body-parser",
+      "version": "2.3.0",
+      "downloads": 651710697,
+      "status": "full",
+      "symbols": 30,
+      "seconds": 0.238,
+      "types_from": "@types/body-parser",
+      "errors": []
+    },
+    {
+      "name": "express",
+      "version": "5.3.0",
+      "downloads": 627384475,
+      "status": "full",
+      "symbols": 622,
+      "seconds": 0.419,
+      "types_from": "@types/express",
+      "errors": []
+    },
+    {
+      "name": "prettier",
+      "version": "3.9.10",
+      "downloads": 615408710,
+      "status": "full",
+      "symbols": 607,
+      "seconds": 0.149,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "tailwindcss",
+      "version": "4.3.3",
+      "downloads": 596220382,
+      "status": "full",
+      "symbols": 178,
+      "seconds": 0.143,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "chai",
+      "version": "6.3.0",
+      "downloads": 578330306,
+      "status": "full",
+      "symbols": 55,
+      "seconds": 0.162,
+      "types_from": "@types/chai",
+      "errors": []
+    },
+    {
+      "name": "clsx",
+      "version": "2.1.1",
+      "downloads": 566195215,
+      "status": "full",
+      "symbols": 10,
+      "seconds": 0.111,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "rollup",
+      "version": "4.64.5",
+      "downloads": 541157946,
+      "status": "full",
+      "symbols": 855,
+      "seconds": 0.182,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "axios",
+      "version": "1.20.0",
+      "downloads": 527415638,
+      "status": "full",
+      "symbols": 403,
+      "seconds": 0.176,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "vitest",
+      "version": "5.0.3",
+      "downloads": 506234551,
+      "status": "full",
+      "symbols": 7244,
+      "seconds": 1.003,
+      "types_from": null,
+      "errors": [
+        "./importMeta: importMeta.d.ts is not a module (global declarations only)",
+        "./import-meta: import-meta.d.ts is not a module (global declarations only)"
+      ]
+    },
+    {
+      "name": "sharp",
+      "version": "0.35.5",
+      "downloads": 478782776,
+      "status": "full",
+      "symbols": 776,
+      "seconds": 0.266,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "jsdom",
+      "version": "30.1.2",
+      "downloads": 478672932,
+      "status": "full",
+      "symbols": 251,
+      "seconds": 0.271,
+      "types_from": "@types/jsdom",
+      "errors": []
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2",
+      "downloads": 474017046,
+      "status": "full",
+      "symbols": 802,
+      "seconds": 0.309,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "playwright",
+      "version": "1.64.0",
+      "downloads": 465136151,
+      "status": "full",
+      "symbols": 1731,
+      "seconds": 0.495,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "date-fns",
+      "version": "4.4.0",
+      "downloads": 449989037,
+      "status": "full",
+      "symbols": 3159,
+      "seconds": 0.438,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "ora",
+      "version": "9.4.1",
+      "downloads": 417338623,
+      "status": "full",
+      "symbols": 120,
+      "seconds": 0.093,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "cors",
+      "version": "2.8.6",
+      "downloads": 374073834,
+      "status": "full",
+      "symbols": 13,
+      "seconds": 0.221,
+      "types_from": "@types/cors",
+      "errors": []
+    },
+    {
+      "name": "marked",
+      "version": "18.1.0",
+      "downloads": 361135982,
+      "status": "full",
+      "symbols": 318,
+      "seconds": 0.134,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "dayjs",
+      "version": "1.11.23",
+      "downloads": 327422166,
+      "status": "full",
+      "symbols": 52,
+      "seconds": 0.095,
+      "types_from": null,
+      "errors": []
+    },
+    {
+      "name": "hono",
+      "version": "4.13.13",
+      "downloads": 306608645,
+      "status": "full",
+      "symbols": 1361,
+      "seconds": 0.398,
+      "types_from": null,
+      "errors": []
+    }
+  ],
+  "date": "2026-10-11",
+  "commit": "c54e0ac",
+  "summary": {
+    "extracted": 50,
+    "not_installable": 0,
+    "full_pct": 100.0,
+    "partial_pct": 0.0,
+    "failed_pct": 0.0,
+    "cold_extract_p50_s": 0.182,
+    "cold_extract_p95_s": 0.696
+  }
+}

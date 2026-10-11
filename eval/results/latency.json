@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-11",
+  "commit": "c54e0ac",
+  "machine": "Linux x86_64, Python 3.12.15",
+  "runs": 200,
+  "cold_extract_seconds": {
+    "python:acme-internal==2.1.0": 0.007,
+    "python:attrs==26.1.0": 0.076,
+    "python:pydantic==2.13.5": 0.54,
+    "node:openai==7.27.0": 1.168,
+    "node:zod==4.6.5": 1.733
+  },
+  "warm_lookup_ms": {
+    "p50": 0.1,
+    "p95": 0.38,
+    "n": 400
+  },
+  "search_ms": {
+    "p50": 1.67,
+    "p95": 2.13,
+    "n": 100
+  },
+  "note": "warm lookup = new Workspace reading the SQLite cache (resolution of installed packages excluded), lookup + render"
+}

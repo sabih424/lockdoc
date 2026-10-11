@@ -1,0 +1,27 @@
+# METRICS
+
+Raw facts only. Every number comes from `eval/results/`; anything not measured is TBD.
+
+## Coverage (2026-10-11, commit c54e0ac)
+PyPI top-100 (hugovk top-pypi-packages, 30 days): full 87.0% | partial 13.0% | failed 0.0% | cold extract p50 0.084 s, p95 2.445 s
+npm top-50 (candidate list ranked by api.npmjs.org last-month downloads): full 100.0% | partial 0.0% | failed 0.0% | cold extract p50 0.182 s, p95 0.696 s
+
+## Latency (2026-10-11, commit c54e0ac, WSL2 Linux x86_64, Python 3.12.15)
+warm lookup p50 0.10 ms / p95 0.38 ms (n=400) | search p50 1.67 ms / p95 2.13 ms
+Warm = a fresh Workspace reading the SQLite cache; resolving the environment (one subprocess, once per server start) is excluded.
+Cold extraction on fixtures: pydantic 2.13.5 0.54 s, attrs 26.1.0 0.08 s, zod 4.6.5 1.73 s, openai (npm) 7.27.0 1.17 s
+
+## Agent benchmark (model TBD, Claude Code, 15 tasks × runs TBD)
+pass rate: without TBD → with TBD
+nonexistent/deprecated API usage: without TBD → with TBD
+tokens per task: without TBD → with TBD
+Harness check (no model): reference solutions pass 15/15, old-API solutions 0/15; `lockdoc check` flags 0/15 reference and 8/15 old-API solutions.
+
+## Diff spot check (2026-10-10)
+`lockdoc diff pydantic 1.10.13` against installed 2.13.5 reports BaseSettings removed, Constrained* types removed, validator/root_validator deprecated → field_validator/model_validator, parse_obj_as → TypeAdapter.validate_python, conlist min_items removed, constr regex removed, matching pydantic's migration guide on those items.
+
+## Tests
+86 pytest tests (unit + real uv/poetry/requirements/npm/pnpm/yarn/monorepo/private-package environments, MCP server in-process, CLI); ruff and mypy --strict clean.
+
+## Adoption (date TBD)
+PyPI downloads (30d) TBD | npm TBD | stars TBD | external issues/PRs TBD | registries listed 0
