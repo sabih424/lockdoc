@@ -8,7 +8,7 @@ An offline MCP server and CLI that gives AI coding agents (Claude Code, Codex, C
 
 | | |
 |---|---|
-| Agent pass rate on 15 breaking-change tasks, without → with lockdoc | TBD (harness ready, see [eval/REPORT.md](eval/REPORT.md)) |
+| Agent pass rate on 15 breaking-change tasks, without → with lockdoc | 100% → 100% with Claude Code + claude-haiku-5-5 (no difference; see below) |
 | Extraction coverage, top 100 PyPI / top 50 npm | 87% full, 13% partial, 0% failed / 100% full |
 | Warm lookup latency | p50 0.10 ms, p95 0.38 ms |
 
@@ -93,7 +93,7 @@ Static by default, read-only, network only for diffs you ask for, untrusted docs
 - Python and TypeScript only.
 - Compiled packages without stubs (pyarrow, greenlet, jiter, …) are partial; see [eval/REPORT.md](eval/REPORT.md).
 - `lockdoc check` sees module and class attributes, not instance methods or call shapes.
-- The agent benchmark hasn't been run yet.
+- The agent benchmark shows no gain yet. Claude Code with claude-haiku-5-5 passed all 15 tasks in 3/3 runs both without and with lockdoc, and never used an outdated API either way; lockdoc added ~60% input tokens (9.4k → 15.2k per task). These breaking changes (pydantic 2, SQLAlchemy 2, NumPy 2) predate the model's training data, so the tasks are too easy to show an effect. Where lockdoc should matter is releases newer than the model and private packages; that benchmark isn't built yet.
 
 ## Development
 

@@ -1,6 +1,6 @@
 # lockdoc evaluation report
 
-Generated 2026-10-11 by `eval/report.py` from `eval/results/`.
+Generated 2026-10-12 by `eval/report.py` from `eval/results/`.
 
 ## Extraction coverage
 
@@ -20,7 +20,12 @@ API-misuse detector (`lockdoc check`): flags 0/15 correct solutions (false posit
 
 ## Agent benchmark (with vs without lockdoc)
 
-No agent runs yet. Every number here is TBD.
+### claude-haiku-5-5
+
+| Condition | Runs | Pass rate (mean ± sd over runs) | Bad API usage | Tokens / task | Cost / task | Turns | Wall s |
+|---|---|---|---|---|---|---|---|
+| without lockdoc | 3 | 100.0% ± 0.0 | 0.0% | 9379 | $0.0007 | 4.4 | 10 |
+| with lockdoc | 3 | 100.0% ± 0.0 | 0.0% | 15157 | $0.0008 | 4.7 | 10 |
 
 ## Limitations
 

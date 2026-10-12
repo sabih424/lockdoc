@@ -11,10 +11,11 @@ warm lookup p50 0.10 ms / p95 0.38 ms (n=400) | search p50 1.67 ms / p95 2.13 ms
 Warm = a fresh Workspace reading the SQLite cache; resolving the environment (one subprocess, once per server start) is excluded.
 Cold extraction on fixtures: pydantic 2.13.5 0.54 s, attrs 26.1.0 0.08 s, zod 4.6.5 1.73 s, openai (npm) 7.27.0 1.17 s
 
-## Agent benchmark (model TBD, Claude Code, 15 tasks × runs TBD)
-pass rate: without TBD → with TBD
-nonexistent/deprecated API usage: without TBD → with TBD
-tokens per task: without TBD → with TBD
+## Agent benchmark (2026-10-12, commit f407841, Claude Code + claude-haiku-5-5, 15 tasks × 3 runs per condition)
+pass rate: without 100.0% ± 0.0 → with 100.0% ± 0.0 (45/45 each)
+nonexistent/deprecated API usage: without 0.0% → with 0.0%
+tokens per task: without 9,379 → with 15,157 (+62%) | cost per task $0.0007 → $0.0008 | turns 4.4 → 4.7 | wall 10 s → 10 s
+Result: no effect; ceiling. All three breaking changes predate the model's training data. Needs tasks on post-cutoff releases or private packages to measure anything.
 Harness check (no model): reference solutions pass 15/15, old-API solutions 0/15; `lockdoc check` flags 0/15 reference and 8/15 old-API solutions.
 
 ## Diff spot check (2026-10-10)
