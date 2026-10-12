@@ -18,12 +18,12 @@ INSTRUCTIONS = (
 def build(workspace: Workspace) -> MCPServer:
     server = MCPServer("lockdoc", version=__version__, instructions=INSTRUCTIONS)
 
-    @server.tool()
+    @server.tool(structured_output=False)  # plain text: a JSON wrapper costs the agent tokens
     def resolve_version(package: str) -> str:
         """Installed and lockfile version of a package, and any mismatch."""
         return workspace.resolve_version(package)
 
-    @server.tool()
+    @server.tool(structured_output=False)  # plain text: a JSON wrapper costs the agent tokens
     def lookup_symbol(path: str) -> str:
         """Signature, params, return type, doc line and deprecation for a symbol in the installed version. Python: dotted path (pydantic.BaseModel.model_validate). TS: pkg:export (zod:z.string, next/server:NextResponse). Unknown names get the closest real ones."""
         try:
@@ -31,7 +31,7 @@ def build(workspace: Workspace) -> MCPServer:
         except LookupError_ as exc:
             return str(exc)
 
-    @server.tool()
+    @server.tool(structured_output=False)  # plain text: a JSON wrapper costs the agent tokens
     def search_api(query: str, package: str | None = None, limit: int = 10) -> str:
         """Search installed APIs by name or doc words. Optionally limit to one package."""
         try:
@@ -39,7 +39,7 @@ def build(workspace: Workspace) -> MCPServer:
         except LookupError_ as exc:
             return str(exc)
 
-    @server.tool()
+    @server.tool(structured_output=False)  # plain text: a JSON wrapper costs the agent tokens
     def list_deprecated(package: str) -> str:
         """Deprecated symbols in the installed version, with replacements when known."""
         try:
@@ -47,7 +47,7 @@ def build(workspace: Workspace) -> MCPServer:
         except LookupError_ as exc:
             return str(exc)
 
-    @server.tool()
+    @server.tool(structured_output=False)  # plain text: a JSON wrapper costs the agent tokens
     def api_diff(package: str, from_version: str, to_version: str | None = None) -> str:
         """Removed, renamed and changed symbols between two versions (to_version defaults to installed)."""
         from lockdoc.diff import api_diff as run_diff
@@ -57,7 +57,7 @@ def build(workspace: Workspace) -> MCPServer:
         except LookupError_ as exc:
             return str(exc)
 
-    @server.tool()
+    @server.tool(structured_output=False)  # plain text: a JSON wrapper costs the agent tokens
     def project_overview() -> str:
         """Direct dependencies with installed versions; flags lockfile mismatches."""
         return workspace.overview()

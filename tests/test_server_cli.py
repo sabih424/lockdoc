@@ -69,3 +69,10 @@ def test_cli_install_prints(tmp_path) -> None:  # type: ignore[no-untyped-def]
     assert (tmp_path / ".cursor" / "mcp.json").exists()
     r = runner.invoke(app, ["install", "vim", "-C", str(tmp_path)])
     assert r.exit_code == 2
+
+
+@needs_env("py_uv_project")
+def test_tool_output_is_plain_text_not_json() -> None:
+    server = build(Workspace(UV))
+    out = call(server, "resolve_version", {"package": "pydantic"})
+    assert out.startswith("pydantic==2.13.5")
