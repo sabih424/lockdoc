@@ -4,13 +4,13 @@ Generated 2026-10-12 by `eval/report.py` from `eval/results/`.
 
 ## Extraction coverage
 
-- **pypi** top 100 (2026-10-11, commit bd14baa): full 87.0% · partial 13.0% · failed 0.0% · not installable 0 · cold extract p50 0.084 s, p95 2.445 s
+- **pypi** top 100 (2026-10-11, commit b863b9b): full 87.0% · partial 13.0% · failed 0.0% · not installable 0 · cold extract p50 0.084 s, p95 2.445 s
   - partial: setuptools, botocore, numpy, protobuf, multidict, rpds-py, aiohttp, greenlet, python-multipart, pyarrow, lxml, jiter, scipy
-- **npm** top 50 (2026-10-11, commit bd14baa): full 100.0% · partial 0.0% · failed 0.0% · not installable 0 · cold extract p50 0.182 s, p95 0.696 s
+- **npm** top 50 (2026-10-11, commit b863b9b): full 100.0% · partial 0.0% · failed 0.0% · not installable 0 · cold extract p50 0.182 s, p95 0.696 s
 
 ## Latency
 
-- warm lookup p50 0.1 ms / p95 0.38 ms (n=400); search p50 1.67 ms / p95 2.13 ms (2026-10-11, commit bd14baa, Linux x86_64, Python 3.12.15)
+- warm lookup p50 0.1 ms / p95 0.38 ms (n=400); search p50 1.67 ms / p95 2.13 ms (2026-10-11, commit b863b9b, Linux x86_64, Python 3.12.15)
 - cold extraction: python:acme-internal==2.1.0 0.007 s, python:attrs==26.1.0 0.076 s, python:pydantic==2.13.5 0.54 s, node:openai==7.27.0 1.168 s, node:zod==4.6.5 1.733 s
 
 ## Benchmark tasks
