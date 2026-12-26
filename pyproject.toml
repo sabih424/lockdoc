@@ -52,8 +52,7 @@ exclude = ["/tests/fixtures", "/eval/results", "/.github"]
 [tool.hatch.build.targets.wheel]
 packages = ["src/lockdoc"]
 
-[tool.hatch.build.targets.wheel.force-include]
-"ts-sidecar/dist" = "lockdoc/_sidecar"
+[tool.hatch.build.hooks.custom]  # hatch_build.py: builds and bundles ts-sidecar/dist
 
 [tool.ruff]
 line-length = 110

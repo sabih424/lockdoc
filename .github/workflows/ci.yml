@@ -22,7 +22,6 @@ jobs:
           npm ci --prefix ts-sidecar
           npm run --prefix ts-sidecar typecheck
           npm run --prefix ts-sidecar build
-      # The wheel bundles ts-sidecar/dist, so build it before installing the package.
       - name: Python env
         run: |
           uv venv --python 3.12 .venv
@@ -33,3 +32,9 @@ jobs:
       - run: .venv/bin/ruff format --check src tests eval
       - run: .venv/bin/mypy
       - run: .venv/bin/python -m pytest -q
+      # A clean copy with nothing prebuilt, like `uv tool install git+https://...`.
+      - name: Install from a clean source tree
+        run: |
+          mkdir "$RUNNER_TEMP/src" && git archive HEAD | tar -x -C "$RUNNER_TEMP/src"
+          uvx --from "$RUNNER_TEMP/src" lockdoc doctor -C tests/fixtures/node_npm_project | tee "$RUNNER_TEMP/doctor.txt"
+          grep -q "_sidecar/index.js" "$RUNNER_TEMP/doctor.txt"
