@@ -14,15 +14,21 @@ An offline MCP server and CLI that gives AI coding agents (Claude Code, Codex, C
 
 ## Quick start
 
+lockdoc isn't on PyPI yet, so install it from this repo first (needs [uv](https://docs.astral.sh/uv/); Node 20+ with npm for TypeScript packages):
+
+```bash
+uv tool install git+https://github.com/sabih424/lockdoc
+```
+
+`uvx lockdoc` then runs that copy:
+
 ```bash
 uvx lockdoc install claude          # prints: claude mcp add --scope project lockdoc -- uvx lockdoc serve
 uvx lockdoc install codex           # prints the codex mcp add command and config.toml block
 uvx lockdoc install cursor --write  # writes .cursor/mcp.json
 ```
 
-Not on PyPI yet. Until it is, run from the repo: `uvx --from git+https://github.com/sabih424/lockdoc lockdoc ...`, and pass that command to `install --command`.
-
-Claude Code plugin (MCP server, a skill that tells the agent when to call it, and an optional hook that flags nonexistent or deprecated APIs right after an edit):
+Claude Code plugin (MCP server, a skill that tells the agent when to call it, and an optional hook that flags nonexistent or deprecated APIs right after an edit). It runs `uvx lockdoc`, so do the `uv tool install` step first:
 
 ```bash
 claude plugin marketplace add sabih424/lockdoc

@@ -20,7 +20,7 @@ Users install from this repo once it's public on GitHub (it already is):
 claude plugin marketplace add sabih424/lockdoc
 claude plugin install lockdoc@lockdoc
 ```
-`plugin/.claude-plugin/plugin.json` runs `uvx lockdoc serve`, so it needs the PyPI release first. Validate with `claude plugin validate ./plugin`.
+`plugin/.claude-plugin/plugin.json` runs `uvx lockdoc serve`. Until the PyPI release, that only works after `uv tool install git+https://github.com/sabih424/lockdoc`; drop that step from the README once it is published. Validate with `claude plugin validate ./plugin`.
 
 ## Registries (Phase 7)
 - Official MCP Registry, Glama, Smithery, mcp.so, awesome-mcp-servers: submit after PyPI is live.

@@ -9,8 +9,7 @@
   },
   "scripts": {
     "build": "ncc build src/index.ts -o dist -m && node scripts/copy-libs.cjs",
-    "typecheck": "tsc --noEmit",
-    "test": "node --test test/"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "typescript": "6.0.3"

@@ -22,7 +22,7 @@ Harness check (no model): reference solutions pass 15/15, old-API solutions 0/15
 `lockdoc diff pydantic 1.10.13` against installed 2.13.5 reports BaseSettings removed, Constrained* types removed, validator/root_validator deprecated → field_validator/model_validator, parse_obj_as → TypeAdapter.validate_python, conlist min_items removed, constr regex removed, matching pydantic's migration guide on those items.
 
 ## Tests
-86 pytest tests (unit + real uv/poetry/requirements/npm/pnpm/yarn/monorepo/private-package environments, MCP server in-process, CLI); ruff and mypy --strict clean.
+87 pytest tests (unit + real uv/poetry/requirements/npm/pnpm/yarn/monorepo/private-package environments, MCP server in-process, CLI); ruff and mypy --strict clean.
 
 ## Adoption (date TBD)
 PyPI downloads (30d) TBD | npm TBD | stars TBD | external issues/PRs TBD | registries listed 0

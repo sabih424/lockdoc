@@ -31,7 +31,8 @@ def sidecar_path() -> Path:
         if cand.exists():
             return cand
     raise SidecarError(
-        "TypeScript sidecar not found; in a checkout run `npm --prefix ts-sidecar ci && npm --prefix ts-sidecar run build`"
+        "TypeScript sidecar not found: reinstall lockdoc with Node 20+ and npm on PATH, "
+        "or in a checkout run `npm --prefix ts-sidecar ci && npm --prefix ts-sidecar run build`"
     )
 
 
