@@ -20,15 +20,15 @@ lockdoc isn't on PyPI yet, so install it from this repo first (needs [uv](https:
 uv tool install git+https://github.com/sabih424/lockdoc
 ```
 
-`uvx lockdoc` then runs that copy:
+That puts the `lockdoc` command on your PATH:
 
 ```bash
-uvx lockdoc install claude          # prints: claude mcp add --scope project lockdoc -- uvx lockdoc serve
-uvx lockdoc install codex           # prints the codex mcp add command and config.toml block
-uvx lockdoc install cursor --write  # writes .cursor/mcp.json
+lockdoc install claude          # prints: claude mcp add --scope project lockdoc -- lockdoc serve
+lockdoc install codex           # prints the codex mcp add command and config.toml block
+lockdoc install cursor --write  # writes .cursor/mcp.json
 ```
 
-Claude Code plugin (MCP server, a skill that tells the agent when to call it, and an optional hook that flags nonexistent or deprecated APIs right after an edit). It runs `uvx lockdoc`, so do the `uv tool install` step first:
+Claude Code plugin (MCP server, a skill that tells the agent when to call it, and an optional hook that flags nonexistent or deprecated APIs right after an edit). It runs the installed `lockdoc` command, so do the `uv tool install` step first:
 
 ```bash
 claude plugin marketplace add sabih424/lockdoc
@@ -71,7 +71,7 @@ lockdoc serve             # MCP server on stdio
 
 ## How it works
 
-- **Which version runs:** finds the project's interpreter (`--python`, `VIRTUAL_ENV`, `.venv`, uv, poetry, conda), lists installed distributions with a metadata-only probe, parses `uv.lock`, `poetry.lock`, `Pipfile.lock`, pinned `requirements*.txt`, `package-lock.json`, `pnpm-lock.yaml` and `yarn.lock` (v1 and berry), and reports both versions when they differ. The installed one wins: that's what runs.
+- **Which version runs:** finds the project's interpreter (`--python`, `VIRTUAL_ENV`, `.venv`, uv, poetry, conda), reads what is installed from the environment's metadata files without starting the project's own Python (only the opt-in `--allow-import` does that), parses `uv.lock`, `poetry.lock`, `Pipfile.lock`, pinned `requirements*.txt`, `package-lock.json`, `pnpm-lock.yaml` and `yarn.lock` (v1 and berry), and reports both versions when they differ. The installed one wins: that's what runs.
 - **Python API:** static analysis with griffe; nothing is imported. Follows `__all__`, re-exports, lazy `__getattr__` exports, public submodules and inherited members. Names that come from compiled code without stubs make a package `partial`; `--allow-import` adds a sandboxed runtime fallback for those.
 - **TypeScript API:** a bundled Node sidecar using the TypeScript compiler API on the package's `.d.ts` files, including subpath exports and `@types/*`.
 - **Deprecations:** PEP 702 `@deprecated`, `.. deprecated::` and `Deprecated:` docstrings, `warnings.warn(..., DeprecationWarning)` as the first statement, JSDoc `@deprecated`.

@@ -4,8 +4,8 @@
  * then `index.d.ts`, then `main` with its extension swapped, then
  * `@types/<name>`.
  */
-import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 
 export interface Entry {
   /** "." or "./server" */
@@ -23,13 +23,24 @@ function swapToDts(file: string): string[] {
   return [`${base}.d.ts`, `${base}.d.mts`, `${base}.d.cts`, join(base, 'index.d.ts')];
 }
 
+/** A declaration file inside the package directory, or null. The path comes from the package's own package.json. */
+function inside(dir: string, path: string): string | null {
+  const escapes = (from: string, to: string): boolean => {
+    const rel = relative(from, to);
+    return rel === '..' || /^\.\.[\\/]/.test(rel) || isAbsolute(rel);
+  };
+  const full = resolve(dir, path);
+  if (!DTS.test(full) || escapes(resolve(dir), full) || !existsSync(full)) return null;
+  return escapes(realpathSync(dir), realpathSync(full)) ? null : full;
+}
+
 /** Depth-first search of a conditions object for a `types` file, preferring import over require. */
 function typesFromConditions(value: Exports, dir: string): string | null {
   if (value === null) return null;
   if (typeof value === 'string') {
     for (const cand of swapToDts(value)) {
-      const full = resolve(dir, cand);
-      if (existsSync(full)) return full;
+      const full = inside(dir, cand);
+      if (full) return full;
     }
     return null;
   }
@@ -46,8 +57,8 @@ function typesFromConditions(value: Exports, dir: string): string | null {
     const v = value[k];
     if (v === undefined) continue;
     if ((k === 'types' || k === 'typings') && typeof v === 'string') {
-      const full = resolve(dir, v);
-      if (existsSync(full)) return full;
+      const full = inside(dir, v);
+      if (full) return full;
     }
     const r = typesFromConditions(v, dir);
     if (r) return r;
@@ -85,8 +96,8 @@ export function findEntries(dir: string, name: string, typesRoots: string[]): En
     const candidates = [pkg.types, pkg.typings, 'index.d.ts', pkg.main ? swapToDts(pkg.main) : [], pkg.module ? swapToDts(pkg.module) : []].flat();
     for (const c of candidates) {
       if (!c) continue;
-      const full = resolve(dir, c);
-      if (existsSync(full) && DTS.test(full)) {
+      const full = inside(dir, c);
+      if (full) {
         out.unshift({ subpath: '.', file: full });
         break;
       }

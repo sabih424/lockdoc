@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
 import threading
 import time
@@ -13,6 +12,7 @@ from typing import Any
 
 from lockdoc.extract.deprecations import from_jsdoc
 from lockdoc.models import Extraction, PackageRef, PackageSurface, Param, Symbol
+from lockdoc.resolve.python_env import which
 
 PROTOCOL = 1
 TIMEOUT_S = 120
@@ -37,7 +37,7 @@ def sidecar_path() -> Path:
 
 
 def node_binary() -> str:
-    node = os.environ.get("LOCKDOC_NODE") or shutil.which("node")
+    node = os.environ.get("LOCKDOC_NODE") or which("node", Path.cwd())
     if not node:
         raise SidecarError("node not found on PATH (set LOCKDOC_NODE); TypeScript packages need Node 20+")
     return node

@@ -13,9 +13,10 @@ from pydantic import BaseModel
 from lockdoc import render
 from lockdoc.cache.store import Store, deprecated_of
 from lockdoc.extract import python_runtime, ts_bridge
+from lockdoc.extract.deprecations import clean
 from lockdoc.extract.python_griffe import extract_python
 from lockdoc.models import PackageRef, PackageSurface, Symbol, normalize_name
-from lockdoc.project import Project, detect
+from lockdoc.project import Project, detect, trusted_parent
 from lockdoc.resolve import node_locks, python_env, python_locks
 from lockdoc.resolve.versions import merge
 from lockdoc.tokens import DEFAULT_BUDGET
@@ -97,6 +98,8 @@ class Workspace:
 
     def _node_dir(self, test: Callable[[Path], bool]) -> Path:
         for d in (self.project.root, *self.project.root.parents):
+            if d != self.project.root and not trusted_parent(d):
+                break
             if test(d):
                 return d
             if (d / ".git").exists():
@@ -165,9 +168,9 @@ class Workspace:
         if r is None:
             return f"{package}: not found in lockfiles or the environment{self._known_hint(package)}"
         lines = [render.header(r), f"ecosystem: {r.ecosystem}"]
-        lines.append(f"installed: {r.installed_version or 'no'}")
+        lines.append(f"installed: {clean(r.installed_version or 'no', 80)}")
         lines.append(
-            f"lockfile: {r.lockfile_version or 'not locked'}{f' ({r.lockfile})' if r.lockfile else ''}"
+            f"lockfile: {clean(r.lockfile_version or 'not locked', 80)}{f' ({r.lockfile})' if r.lockfile else ''}"
         )
         if r.mismatch:
             lines.append("MISMATCH: the installed version is what runs; the lockfile differs")
@@ -242,7 +245,9 @@ class Workspace:
         return hit
 
     @classmethod
-    def find(cls, surface: PackageSurface, path: str, _depth: int = 0) -> Symbol | None:
+    def find(
+        cls, surface: PackageSurface, path: str, _depth: int = 0, _seen: set[str] | None = None
+    ) -> Symbol | None:
         by_path, canon = cls._index(surface)
         if path in by_path:
             return by_path[path]
@@ -255,14 +260,16 @@ class Workspace:
             tail = f".{last}{tail}"
         # Inherited members: classes store their own members plus their bases' canonical paths.
         parent, _, leaf = path.rpartition(".")
-        if not parent or _depth > 8:
+        seen = _seen if _seen is not None else set()
+        if not parent or _depth > 8 or path in seen:
             return None
-        owner = cls.find(surface, parent, _depth + 1)
+        seen.add(path)  # each base is tried once, however many classes share it
+        owner = cls.find(surface, parent, _depth + 1, seen)
         if owner is None or owner.kind != "class":
             return None
         for base in owner.bases:
             base_path = canon.get(base, base)
-            hit = cls.find(surface, f"{base_path}.{leaf}", _depth + 1)
+            hit = cls.find(surface, f"{base_path}.{leaf}", _depth + 1, seen)
             if hit is not None:
                 return hit
         return None

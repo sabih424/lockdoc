@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import stat
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -17,10 +19,23 @@ class Project(BaseModel):
     node: bool
 
 
+def trusted_parent(d: Path) -> bool:
+    """A parent directory other users can write to (/tmp on a shared machine) can't choose the project."""
+    if not hasattr(os, "getuid"):
+        return True
+    try:
+        st = d.stat()
+    except OSError:
+        return False
+    return st.st_uid in (os.getuid(), 0) and not st.st_mode & stat.S_IWOTH
+
+
 def find_root(start: Path) -> Path:
     """Nearest ancestor (inclusive) holding a project marker; `start` itself if none."""
     start = start.resolve()
     for d in (start, *start.parents):
+        if d != start and not trusted_parent(d):
+            break
         if any((d / m).exists() for m in ROOT_MARKERS) or any(d.glob("requirements*.txt")):
             return d
     return start
