@@ -69,6 +69,11 @@ def parse_package_lock(path: Path, root: Path) -> list[LockEntry]:
     return list(out.values())
 
 
+def _scalar(v: object) -> str | None:
+    """Lockfile values must be plain scalars: str() of nested YAML aliases can grow without limit."""
+    return str(v) if isinstance(v, (str, int, float)) else None
+
+
 def _strip_peer(v: str) -> str:
     """pnpm versions can carry peer suffixes: `1.2.3(react@18.2.0)` or `1.2.3_react@18.2.0`."""
     return re.split(r"[(_]", str(v), maxsplit=1)[0]
@@ -83,8 +88,8 @@ def parse_pnpm_lock(path: Path, root: Path) -> list[LockEntry]:
     }
     for section in ("dependencies", "devDependencies", "optionalDependencies"):
         for name, info in (root_imp.get(section) or {}).items():
-            version = info.get("version") if isinstance(info, dict) else info
-            if version is None or str(version).startswith(("link:", "file:", "workspace:")):
+            version = _scalar(info.get("version") if isinstance(info, dict) else info)
+            if version is None or version.startswith(("link:", "file:", "workspace:")):
                 continue
             out[name] = LockEntry(
                 ecosystem="node",
@@ -121,19 +126,22 @@ def parse_yarn_lock(path: Path, root: Path) -> list[LockEntry]:
     if "__metadata:" in text:  # berry: valid YAML
         data = yaml.safe_load(text) or {}
         for key, info in data.items():
-            if key == "__metadata" or not isinstance(info, dict) or "version" not in info:
+            if key == "__metadata" or not isinstance(info, dict):
                 continue
-            if str(info.get("resolution", "")).endswith("@workspace:."):
+            version = _scalar(info.get("version"))
+            if version is None:
+                continue
+            if (_scalar(info.get("resolution")) or "").endswith("@workspace:."):
                 continue
             for name in _yarn_names(str(key)):
                 if name not in out or name in direct:
                     out[name] = LockEntry(
                         ecosystem="node",
                         name=name,
-                        version=str(info["version"]),
+                        version=version,
                         lockfile=_rel(path, root),
                         direct=name in direct,
-                        integrity=info.get("checksum"),
+                        integrity=_scalar(info.get("checksum")),
                     )
         return list(out.values())
     # v1: indented blocks under `"name@range", name@range2:` headers
@@ -202,9 +210,10 @@ def installed_node(root: Path) -> list[InstalledDist]:
             data = json.loads(raw)
         except json.JSONDecodeError:
             continue
-        name = data.get("name") or d.name
-        if "version" not in data:
+        if not isinstance(data, dict) or "version" not in data:
             continue
+        # The folder is what `import` resolves; a package can't rename itself to another one.
+        name = f"{d.parent.name}/{d.name}" if d.parent.name.startswith("@") else d.name
         out.append(
             InstalledDist(
                 ecosystem="node",

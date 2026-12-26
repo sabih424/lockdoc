@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import difflib
 
+from lockdoc.extract.deprecations import clean
 from lockdoc.models import DiffEntry, PackageRef, PackageSurface, Symbol
 from lockdoc.resolve.versions import major
 from lockdoc.tokens import fit
@@ -17,7 +18,7 @@ SIG_LIMIT = 400
 
 def header(ref: PackageRef, surface: PackageSurface | None = None) -> str:
     sep = ":" if ref.ecosystem == "node" else "=="
-    h = f"{ref.name}{sep}{ref.version or '?'} ({ref.source})"
+    h = f"{clean(ref.name, 214)}{sep}{clean(ref.version or '?', 80)} ({clean(ref.source, 120)})"
     if surface is not None and surface.extraction != "full":
         h += f" [extraction {surface.extraction}]"
     return h
@@ -161,11 +162,14 @@ def overview(refs: list[PackageRef], interpreter: str | None, budget: int) -> st
         sep = ":" if r.ecosystem == "node" else "=="
         flags = []
         if r.mismatch:
-            flags.append(f"MISMATCH lockfile {r.lockfile_version}")
+            flags.append(f"MISMATCH lockfile {clean(r.lockfile_version or '?', 80)}")
             mi, ml = major(r.installed_version), major(r.lockfile_version)
             if mi is not None and ml is not None and mi != ml:
                 flags.append("MAJOR VERSION DIFFERS")
         if r.installed_version is None:
             flags.append("not installed")
-        lines.append(f"- {r.name}{sep}{r.version or '?'}" + (f"  [{'; '.join(flags)}]" if flags else ""))
+        lines.append(
+            f"- {clean(r.name, 214)}{sep}{clean(r.version or '?', 80)}"
+            + (f"  [{'; '.join(flags)}]" if flags else "")
+        )
     return fit(lines, budget, overflow="+{remaining} more")

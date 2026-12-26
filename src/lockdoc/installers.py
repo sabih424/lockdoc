@@ -15,13 +15,20 @@ from typing import Literal
 
 Agent = Literal["claude", "codex", "cursor"]
 
-DEFAULT_COMMAND = ["uvx", "lockdoc", "serve"]
+# The installed command: agents start the version you installed, with no download.
+DEFAULT_COMMAND = ["lockdoc", "serve"]
 
 CLAUDE_MD_SNIPPET = """\
 ## Third-party APIs
 Before writing code against a third-party package, call the lockdoc MCP tools
 (`lookup_symbol` or `search_api`) to check the API of the version installed here.
 If lookup_symbol says "not found", use one of its suggestions instead of guessing."""
+
+
+def check_target(target: Path, root: Path) -> None:
+    """The file to write must be the project's own, not a link to somewhere else."""
+    if not target.resolve().is_relative_to(root.resolve()) or target.is_symlink():
+        raise ValueError(f"{target} points outside the project; not written")
 
 
 def server_entry(command: list[str], with_type: bool = False) -> dict[str, object]:

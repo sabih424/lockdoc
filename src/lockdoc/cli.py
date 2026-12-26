@@ -159,7 +159,7 @@ def install(
         bool, typer.Option("--write", help="Write the project config file instead of printing it.")
     ] = False,
     command: Annotated[
-        str | None, typer.Option("--command", help='Server command, default "uvx lockdoc serve".')
+        str | None, typer.Option("--command", help='Server command, default "lockdoc serve".')
     ] = None,
     project: ProjectOpt = Path("."),
 ) -> None:
@@ -173,6 +173,11 @@ def install(
         if target is None or content is None:
             out("already configured; nothing written")
             return
+        try:
+            installers.check_target(target, project)
+        except ValueError as exc:
+            out(str(exc))
+            raise typer.Exit(1) from exc
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
         out(f"wrote {target}")

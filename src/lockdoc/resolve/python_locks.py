@@ -131,13 +131,14 @@ def parse_pipfile_lock(path: Path, root: Path) -> list[LockEntry]:
     return out
 
 
+MAX_REQ_BYTES = 5 * 1024 * 1024
 REQ_PIN = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[^\]]*\])?\s*===?\s*([^\s;#\\]+)")
 
 
 def parse_requirements(path: Path, root: Path, _seen: set[Path] | None = None) -> list[LockEntry]:
     """Exact pins only (`name==1.2.3`); ranges say nothing about what is installed. Follows -r includes."""
     seen = _seen or set()
-    if path in seen or not path.exists():
+    if path in seen or not path.is_file() or path.stat().st_size > MAX_REQ_BYTES:
         return []
     seen.add(path)
     out: list[LockEntry] = []
@@ -147,7 +148,10 @@ def parse_requirements(path: Path, root: Path, _seen: set[Path] | None = None) -
             continue
         inc = re.match(r"^(?:-r|--requirement)\s+(\S+)", line)
         if inc:
-            out.extend(parse_requirements((path.parent / inc.group(1)).resolve(), root, seen))
+            target = (path.parent / inc.group(1)).resolve()
+            # Only files of this project: `-r /dev/zero` or `-r ../../other` is not followed.
+            if target.is_relative_to(root.resolve()):
+                out.extend(parse_requirements(target, root, seen))
             continue
         m = REQ_PIN.match(line)
         if m:

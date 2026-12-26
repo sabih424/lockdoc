@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx lockdoc hook",
+            "command": "lockdoc hook",
             "timeout": 30
           }
         ]
