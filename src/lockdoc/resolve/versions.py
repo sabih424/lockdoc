@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+
 from lockdoc.models import InstalledDist, LockEntry, PackageRef
 
 
@@ -30,7 +32,11 @@ def merge(installed: list[InstalledDist], locked: list[LockEntry]) -> list[Packa
                 "installed_version": dist.version,
                 "location": dist.location,
                 "import_names": dist.import_names,
-                "content_hash": dist.record_hash + (":" + ref.content_hash if ref.content_hash else ""),
+                # The install location is part of the key, so one project's files never answer for another's.
+                "content_hash": dist.record_hash
+                + (":" + ref.content_hash if ref.content_hash else "")
+                + "@"
+                + hashlib.sha256(dist.location.encode()).hexdigest()[:12],
             }
         )
     return sorted(refs.values(), key=lambda r: (r.ecosystem, r.name))

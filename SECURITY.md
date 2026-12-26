@@ -5,9 +5,9 @@ lockdoc runs inside your project with your agent, so it is built to read, not ru
 ## Defaults
 
 - **Static analysis only.** Python packages are parsed with griffe with inspection disabled; TypeScript packages are read from `.d.ts` files by the TypeScript compiler. No third-party code is imported or executed.
-- **Environment probe imports nothing.** Finding installed versions runs `python -I -c <probe>` in your interpreter. The probe reads distribution metadata (`importlib.metadata`) and never imports a package. `-I` keeps the project directory and `PYTHON*` variables out of it.
+- **Environment probe imports nothing.** Installed versions are read from the environment's metadata files by lockdoc's own process. A Python inside the project directory (`.venv/bin/python`) is not run, unless you turn on `--allow-import` below. A Python outside it is asked once where its site-packages is, with `-I -S`, so no package, `.pth` file or `sitecustomize` runs.
 - **Read-only.** lockdoc writes only to its cache (`~/.cache/lockdoc`, or `LOCKDOC_CACHE_DIR`) and, when you run `lockdoc install --write`, to that one agent config file. Existing entries in that file are kept; invalid JSON is not overwritten.
-- **Path scope.** It reads the project directory, the interpreter's `sys.path` package directories and `node_modules`. It doesn't read `.env` files, keys or home-directory dotfiles.
+- **Path scope.** It reads the project directory (`-r` includes that leave it are skipped), the interpreter's `sys.path` package directories and `node_modules`. It doesn't read `.env` files, keys or home-directory dotfiles.
 
 ## Opt-in runtime fallback (`--allow-import`)
 
@@ -19,7 +19,7 @@ Only `api_diff` / `lockdoc diff` with fetching enabled (`--fetch` on the CLI, `-
 
 ## Tool output is data
 
-Docstrings and JSDoc are written by package authors and could contain text aimed at your agent. lockdoc returns only the first line of a docstring, strips control characters and caps its length. The server's instructions tell the agent the output is reference data.
+Docstrings and JSDoc are written by package authors and could contain text aimed at your agent. lockdoc returns only the first line of a docstring, strips control characters and caps its length. Names that contain line breaks or control characters are dropped. The server's instructions tell the agent the output is reference data.
 
 ## Hook
 

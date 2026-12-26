@@ -4,7 +4,8 @@
  * checker.getExportsOfModule for each entry. Declarations only; no package
  * JavaScript is executed.
  */
-import { relative } from 'node:path';
+import { realpathSync } from 'node:fs';
+import { dirname, relative, resolve, sep } from 'node:path';
 import ts from 'typescript';
 import type { Entry } from './entries.js';
 
@@ -50,6 +51,12 @@ function firstLine(text: string): string | null {
   return line ? clip(line.replace(/[\u0000-\u001f\u007f]/g, ' '), 200) : null;
 }
 
+/** Names can be any string literal; ones with line breaks or control characters would forge output lines. */
+function printable(name: string): boolean {
+  // eslint-disable-next-line no-control-regex
+  return name.length <= 200 && !/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(name);
+}
+
 export class Extractor {
   readonly symbols = new Map<string, OutSymbol>();
   readonly errors: string[] = [];
@@ -66,19 +73,32 @@ export class Extractor {
   }
 
   static create(entries: Entry[], packageDir: string): Extractor {
+    const options: ts.CompilerOptions = {
+      noEmit: true,
+      skipLibCheck: true,
+      allowJs: false,
+      strict: true,
+      types: [],
+      target: ts.ScriptTarget.ES2022,
+      // Resolve imports inside declaration files the way Node does (exports maps, .d.cts/.d.mts).
+      module: ts.ModuleKind.NodeNext,
+      moduleResolution: ts.ModuleResolutionKind.NodeNext,
+    };
+    // Imports and `/// <reference>` paths stay inside the package, installed packages and TypeScript's own lib files.
+    const host = ts.createCompilerHost(options);
+    const roots = [packageDir, realpathSync(packageDir), dirname(ts.getDefaultLibFilePath(options))].map((r) => `${resolve(r)}${sep}`);
+    const allowed = (file: string): boolean => {
+      const full = resolve(file);
+      return full.split(sep).includes('node_modules') || roots.some((r) => full.startsWith(r));
+    };
+    const { fileExists, readFile, getSourceFile } = host;
+    host.fileExists = (f) => allowed(f) && fileExists.call(host, f);
+    host.readFile = (f) => (allowed(f) ? readFile.call(host, f) : undefined);
+    host.getSourceFile = (f, ...rest) => (allowed(f) ? getSourceFile.call(host, f, ...rest) : undefined);
     const program = ts.createProgram(
       entries.map((e) => e.file),
-      {
-        noEmit: true,
-        skipLibCheck: true,
-        allowJs: false,
-        strict: true,
-        types: [],
-        target: ts.ScriptTarget.ES2022,
-        // Resolve imports inside declaration files the way Node does (exports maps, .d.cts/.d.mts).
-        module: ts.ModuleKind.NodeNext,
-        moduleResolution: ts.ModuleResolutionKind.NodeNext,
-      },
+      options,
+      host,
     );
     return new Extractor(program, packageDir);
   }
@@ -144,7 +164,10 @@ export class Extractor {
       // Same declaration re-exported elsewhere (e.g. zod's `z.string` and `string`): no second member walk.
       const prev = this.symbols.get(first);
       if (prev) {
-        const sig = prev.signature?.replace(new RegExp(`^(new )?${prev.name}(?=[(<])`), `$1${base.name}`) ?? null;
+        // Names are package-controlled text: compare them, never build a pattern from them.
+        const lead = prev.signature?.startsWith('new ') ? 'new ' : '';
+        const rest = prev.signature?.slice(lead.length + prev.name.length) ?? '';
+        const sig = prev.signature?.startsWith(lead + prev.name) && /^[(<]/.test(rest) ? lead + base.name + rest : (prev.signature ?? null);
         this.add({ ...prev, path, name: base.name, signature: sig, canonical: first });
       }
       return;
@@ -177,7 +200,7 @@ export class Extractor {
       } else if (flags & (ts.SymbolFlags.ValueModule | ts.SymbolFlags.NamespaceModule)) {
         this.add({ ...base, path, kind: 'namespace', signature: `namespace ${base.name}`, params: [], returns: null });
         for (const child of this.checker.getExportsOfModule(sym)) {
-          if (child.getName().startsWith('_')) continue;
+          if (child.getName().startsWith('_') || !printable(child.getName())) continue;
           this.visit(child, `${path}.${child.getName()}`, depth + 1);
         }
       } else if (flags & ts.SymbolFlags.Variable && decl) {
@@ -204,7 +227,7 @@ export class Extractor {
     for (const prop of type.getProperties()) {
       if (n >= MAX_MEMBERS) break;
       const name = prop.getName();
-      if (name.startsWith('_') || name.startsWith('#') || name === 'prototype') continue;
+      if (name.startsWith('_') || name.startsWith('#') || name === 'prototype' || !printable(name)) continue;
       const pdecl = prop.valueDeclaration ?? prop.declarations?.[0];
       const mods = pdecl ? ts.getCombinedModifierFlags(pdecl) : ts.ModifierFlags.None;
       if (mods & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected)) continue;
@@ -239,7 +262,7 @@ export class Extractor {
     const spec = entry.subpath === '.' ? packageName : `${packageName}/${entry.subpath.replace(/^\.\//, '')}`;
     for (const exp of this.checker.getExportsOfModule(moduleSym)) {
       const name = exp.getName();
-      if (name.startsWith('_')) continue;
+      if (name.startsWith('_') || !printable(name)) continue;
       this.visit(exp, `${spec}:${name === 'export=' ? 'default' : name}`, 0);
     }
   }

@@ -15,11 +15,11 @@ from lockdoc.diff import fetch
 def test_claude_snippet_and_merge(tmp_path: Path) -> None:
     (tmp_path / ".mcp.json").write_text(json.dumps({"mcpServers": {"other": {"command": "x"}}}))
     text, target, content = installers.instructions("claude", tmp_path)
-    assert "claude mcp add --scope project lockdoc -- uvx lockdoc serve" in text
+    assert "claude mcp add --scope project lockdoc -- lockdoc serve" in text
     assert target == tmp_path / ".mcp.json"
     data = json.loads(content or "")
     assert data["mcpServers"]["other"] == {"command": "x"}
-    assert data["mcpServers"]["lockdoc"] == {"command": "uvx", "args": ["lockdoc", "serve"]}
+    assert data["mcpServers"]["lockdoc"] == {"command": "lockdoc", "args": ["serve"]}
 
 
 def test_codex_toml_is_valid(tmp_path: Path) -> None:

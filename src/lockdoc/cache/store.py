@@ -1,8 +1,8 @@
 """SQLite cache of extracted API surfaces, with an FTS5 index for search.
 
 Keyed by (ecosystem, name, version, content_hash): the content hash comes from
-the installed files (RECORD / package.json) plus the lockfile integrity, so a
-reinstall of the same version with different files is a cache miss.
+the installed metadata (RECORD / package.json), the lockfile integrity and the
+install location: a reinstall is a cache miss, and projects don't share entries.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 from lockdoc.models import PackageSurface, Symbol
 
 # Bump when the table layout or what extraction produces changes: old caches are dropped.
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 
 def default_cache_dir() -> Path:
@@ -152,11 +152,14 @@ class Store:
             old = self._package_id(s.ecosystem, s.name, s.version, s.content_hash)
             if old is not None:
                 self._delete(old)
-            # Drop older entries for the same package version (e.g. after a reinstall).
-            for (pid,) in self.db.execute(
-                "SELECT id FROM packages WHERE ecosystem=? AND name=? AND version=?",
+            # Drop older entries for the same package version at the same location (e.g. after a reinstall).
+            _, _, where = s.content_hash.rpartition("@")
+            for pid, content_hash in self.db.execute(
+                "SELECT id, content_hash FROM packages WHERE ecosystem=? AND name=? AND version=?",
                 (s.ecosystem, s.name, s.version),
             ).fetchall():
+                if ("@" in content_hash or "@" in s.content_hash) and not content_hash.endswith("@" + where):
+                    continue
                 self._delete(pid)
             cur = self.db.execute(
                 "INSERT INTO packages(ecosystem, name, version, content_hash, extraction, errors, extract_seconds, incomplete) VALUES (?,?,?,?,?,?,?,?)",

@@ -10,8 +10,8 @@
   "keywords": ["mcp", "api", "lockfile", "python", "typescript", "deprecations"],
   "mcpServers": {
     "lockdoc": {
-      "command": "uvx",
-      "args": ["lockdoc", "serve"]
+      "command": "lockdoc",
+      "args": ["serve"]
     }
   }
 }
