@@ -6,13 +6,16 @@ Release-ready, not published. Each step below is public; run them yourself when 
 - CI green on `main`.
 - Bump `version` in `pyproject.toml`, `src/lockdoc/__init__.py` and `plugin/.claude-plugin/plugin.json` together.
 
-## PyPI (`uvx lockdoc`)
+## PyPI
+`.github/workflows/release.yml` runs the CI checks, builds the package, checks its metadata, runs the built wheel and publishes it. It uses [trusted publishing](https://docs.pypi.org/trusted-publishers/), so no token is stored anywhere.
+
+First release only: on PyPI, under Publishing, add a pending publisher with project `lockdoc`, owner `sabih424`, repository `lockdoc`, workflow `release.yml` and environment `pypi`. The name is reserved by the first upload, not by this step.
+
+Then start **Release** from the Actions tab on `main`, or push a tag that matches the version:
 ```bash
-npm ci --prefix ts-sidecar && npm run --prefix ts-sidecar build
-rm -rf dist && uv build                       # wheel includes lockdoc/_sidecar (checked: 1.8 MB)
-uv publish --token <your PyPI token>          # or: configure trusted publishing on PyPI first
+git tag v0.1.0 && git push origin v0.1.0
 ```
-Check afterwards on a clean machine: `uvx lockdoc doctor` in any project.
+A published version can't be replaced, so bump the version for every release. Check afterwards on a clean machine: `uvx lockdoc doctor` in any project.
 
 ## Claude Code plugin
 Users install from this repo once it's public on GitHub (it already is):
