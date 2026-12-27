@@ -14,10 +14,10 @@ An offline MCP server and CLI that gives AI coding agents (Claude Code, Codex, C
 
 ## Quick start
 
-Install it from this repo first (needs [uv](https://docs.astral.sh/uv/); Node 20+ with npm for TypeScript packages):
+Install it first (needs [uv](https://docs.astral.sh/uv/); Node 20+ for TypeScript packages):
 
 ```bash
-uv tool install git+https://github.com/sabih424/lockdoc
+uv tool install lockdoc
 ```
 
 That puts the `lockdoc` command on your PATH:

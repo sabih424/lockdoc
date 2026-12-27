@@ -1,6 +1,6 @@
 # Releasing lockdoc
 
-Release-ready, not published. Each step below is public; run them yourself when you're ready.
+0.1.0 is on PyPI. Each step below is public.
 
 ## Before
 - CI green on `main`.
@@ -9,11 +9,9 @@ Release-ready, not published. Each step below is public; run them yourself when 
 ## PyPI
 `.github/workflows/release.yml` runs the CI checks, builds the package, checks its metadata, runs the built wheel and publishes it. It uses [trusted publishing](https://docs.pypi.org/trusted-publishers/), so no token is stored anywhere.
 
-First release only: on PyPI, under Publishing, add a pending publisher with project `lockdoc`, owner `sabih424`, repository `lockdoc`, workflow `release.yml` and environment `pypi`. The name is reserved by the first upload, not by this step.
-
-Then start **Release** from the Actions tab on `main`, or push a tag that matches the version:
+PyPI trusts `release.yml` in this repo with the environment `pypi`; renaming either stops releases. Start **Release** from the Actions tab on `main`, or push a tag that matches the version:
 ```bash
-git tag v0.1.0 && git push origin v0.1.0
+git tag v0.1.1 && git push origin v0.1.1
 ```
 A published version can't be replaced, so bump the version for every release. Check afterwards on a clean machine: `uvx lockdoc doctor` in any project.
 
@@ -23,10 +21,10 @@ Users install from this repo once it's public on GitHub (it already is):
 claude plugin marketplace add sabih424/lockdoc
 claude plugin install lockdoc@lockdoc
 ```
-`plugin/.claude-plugin/plugin.json` runs the installed `lockdoc serve`, so it needs `uv tool install git+https://github.com/sabih424/lockdoc`; once lockdoc is on PyPI, `uv tool install lockdoc` replaces it. Validate with `claude plugin validate ./plugin`.
+`plugin/.claude-plugin/plugin.json` runs the installed `lockdoc serve`, so it needs `uv tool install lockdoc`. Validate with `claude plugin validate ./plugin`.
 
 ## Registries (Phase 7)
-- Official MCP Registry, Glama, Smithery, mcp.so, awesome-mcp-servers: submit after PyPI is live.
+- Official MCP Registry, Glama, Smithery, mcp.so, awesome-mcp-servers: not submitted yet.
 - npm shim: not built yet. If wanted, a tiny `lockdoc` npm package whose bin runs `uvx lockdoc "$@"`.
 
 ## Agent benchmark (needed for the README table)
