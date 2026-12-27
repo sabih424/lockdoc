@@ -15,7 +15,7 @@
 - Phases 0, 1, 3, 4: done (tags phase-0, phase-1, phase-3, phase-4).
 - Phase 2: done (tag phase-2; transcript in eval/results/phase2-transcript.jsonl).
 - Phase 5: agent runs done with claude-haiku-5-5, no effect measured (METRICS.md). Needs harder tasks.
-- Phase 6: plugin, agent snippets, hook, monorepo and private-package support done; PyPI release pending. See RELEASE.md.
+- Phase 6: plugin, agent snippets, hook, monorepo and private-package support done; 0.1.0 is on PyPI. See RELEASE.md.
 - Phase 7 not started.
 
 ## Commands

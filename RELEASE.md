@@ -11,7 +11,7 @@
 
 PyPI trusts `release.yml` in this repo with the environment `pypi`; renaming either stops releases. Start **Release** from the Actions tab on `main`, or push a tag that matches the version:
 ```bash
-git tag v0.1.0 && git push origin v0.1.0
+git tag v0.1.1 && git push origin v0.1.1
 ```
 A published version can't be replaced, so bump the version for every release. Check afterwards on a clean machine: `uvx lockdoc doctor` in any project.
 
