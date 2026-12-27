@@ -14,7 +14,7 @@ An offline MCP server and CLI that gives AI coding agents (Claude Code, Codex, C
 
 ## Quick start
 
-lockdoc isn't on PyPI yet, so install it from this repo first (needs [uv](https://docs.astral.sh/uv/); Node 20+ with npm for TypeScript packages):
+Install it from this repo first (needs [uv](https://docs.astral.sh/uv/); Node 20+ with npm for TypeScript packages):
 
 ```bash
 uv tool install git+https://github.com/sabih424/lockdoc
@@ -82,7 +82,7 @@ Monorepos: run from a workspace package; hoisted `node_modules` and the root loc
 
 ## Security
 
-Static by default, read-only, network only for diffs you ask for, untrusted docstrings cleaned and capped. Details: [SECURITY.md](SECURITY.md).
+Static by default, read-only, network only for diffs you ask for, untrusted docstrings cleaned and capped. Details: [SECURITY.md](https://github.com/sabih424/lockdoc/blob/main/SECURITY.md).
 
 ## How it compares
 
@@ -97,7 +97,7 @@ Static by default, read-only, network only for diffs you ask for, untrusted docs
 ## Limitations
 
 - Python and TypeScript only.
-- Compiled packages without stubs (pyarrow, greenlet, jiter, …) are partial; see [eval/REPORT.md](eval/REPORT.md).
+- Compiled packages without stubs (pyarrow, greenlet, jiter, …) are partial; see [eval/REPORT.md](https://github.com/sabih424/lockdoc/blob/main/eval/REPORT.md).
 - `lockdoc check` sees module and class attributes, not instance methods or call shapes.
 - The agent benchmark shows no gain yet. Claude Code with claude-haiku-5-5 passed all 15 tasks in 3/3 runs both without and with lockdoc, and never used an outdated API either way; lockdoc added ~60% input tokens (9.4k → 15.2k per task). These breaking changes (pydantic 2, SQLAlchemy 2, NumPy 2) predate the model's training data, so the tasks are too easy to show an effect. Where lockdoc should matter is releases newer than the model and private packages; that benchmark isn't built yet.
 
